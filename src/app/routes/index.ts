@@ -12,10 +12,7 @@ import { QuestionRoutes } from "../module/question/question.router";
 const router = Router();
 
 const moduleRoutes = [
-	{
-		path: "/auth",
-		route: AuthRoutes,
-	},
+	
 	{
 		path: "/property",
 		route: PropertyRoutes,

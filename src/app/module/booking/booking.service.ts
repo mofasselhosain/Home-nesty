@@ -176,7 +176,7 @@ const payBooking = async (payload: IPayBookingPayload, user: RequestUser) => {
 				mode: "0011",
 				// payerReference: "0123456789", //user email or phone number
 				payerReference: user.email, //user email or phone number
-				callbackURL: `${config.bkash_callback_url}/booking/payment/callback`,
+				callbackURL: `${config.bkash_callback_url}customer/booking/payment`,
 				amount: amount,
 				currency: "BDT",
 				intent: "sale",

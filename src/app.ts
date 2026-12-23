@@ -12,13 +12,21 @@ import { globalErrorHandler } from "./app/middleware/globalErrorHandler";
 import { notFound } from "./app/middleware/notFound";
 import router from "./app/routes";
 import { getBkashIdToken } from "./app/lib/bkash";
+import { AuthRoutes } from "./app/module/auth/auth.router";
 
 const app: Application = express();
-
+app.set("trust proxy", 1);
 app.use(
 	cors({
-		origin: config.frontend_url,
+		origin: [
+				"http://localhost:3000",
+			config.frontend_url as string,
+		
+
+		],
 		credentials: true,
+		 methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
 	}),
 );
 
@@ -46,6 +54,7 @@ app.get("/test", async (req: Request, res: Response, next: NextFunction) => {
 	}
 });
 app.use("/api/v1", router);
+app.use("/api/v1/auth",AuthRoutes)
 
 // Basic route
 app.get("/", async (req: Request, res: Response) => {

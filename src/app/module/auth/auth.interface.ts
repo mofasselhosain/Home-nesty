@@ -15,7 +15,6 @@ export interface IRegisterUserPayload {
 }
 export interface IUserUpdatedPayload {
 	name?: string;
-   
 	status?: UserStatus
 }
 export interface IVerifyEmailPayload {

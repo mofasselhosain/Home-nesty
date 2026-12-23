@@ -40,7 +40,7 @@ const bookingCallback = catchAsync(
 		const { redirectUrl } = await BookingService.bookingCallback(
 			req.query,
 		);
-
+console.log()
 		res.redirect(redirectUrl);
 		// sendResponse(res, {
 		//     statusCode: httpStatus.OK,

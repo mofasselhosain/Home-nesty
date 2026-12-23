@@ -1,10 +1,11 @@
 import { Router } from "express";
-import { Role } from "../../../generated/prisma/enums";
+
 import { auth } from "../../middleware/checkAuth";
 import { validateRequest } from "../../middleware/validateRequest";
 
 import { UserValidation } from "./auth.validation";
 import { AuthController } from "./auth.controller";
+import { Role } from "../../../generated/prisma/enums";
 
 const router = Router();
 
@@ -30,7 +31,7 @@ router.get(
 	AuthController.getMe,
 );
 router.post("/refresh-token", AuthController.refreshToken);
-// router.post("/google", AuthController.googleLogin);
+router.post("/google", AuthController.googleLogin);
 router.post(
 	"/forgot-password",
 	validateRequest(UserValidation.ForgotPasswordZodSchema),
